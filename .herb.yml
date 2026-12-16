@@ -1,0 +1,6 @@
+framework: actionview
+formatter:
+  enabled: true
+  indentStyle: tab
+  indentWidth: 2
+  maxLineLength: 120
