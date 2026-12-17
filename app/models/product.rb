@@ -12,7 +12,7 @@ class Product < ApplicationRecord
 
 		acceptable_types = [ "image/gif", "image/jpeg", "image/jpg", "image/png" ]
 		unless acceptable_types.include?(image.content_type)
-			errors.add(:image, "must be a GIF, JPG or PNG image")
+			errors.add(:image, "must be a GIF, JPG, JPEG or PNG image")
 		end
 	end
 end
