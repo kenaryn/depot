@@ -10,9 +10,9 @@ class Product < ApplicationRecord
 	def acceptable_image
 		return unless image.attached?  # checks for the condition not to be true
 
-		acceptable_types = [ "image/gif", "image/jpeg", "image/jpg", "image/png" ]
+		acceptable_types = [ "image/gif", "image/jpeg", "image/png" ]
 		unless acceptable_types.include?(image.content_type)
-			errors.add(:image, "must be a GIF, JPG, JPEG or PNG image")
+			errors.add(:image, "must be a GIF, JPG or PNG image")
 		end
 	end
 end

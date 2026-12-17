@@ -1,6 +1,10 @@
 require "test_helper"
 
 class ProductTest < ActiveSupport::TestCase
+	# directive loads the fixture data matching the given model name
+	# `products` table will be emptied out then populated using test/fixture/products.yml in storage/test.sqlite3
+	fixtures :products
+
 	test "product's attributes must not be empty" do
 		product = Product.new
 
@@ -42,11 +46,20 @@ class ProductTest < ActiveSupport::TestCase
 		assert product.valid?
 
 		product = new_product("Anatolia_ancient_regions.svg", "image/svg+xml")
-		pp product.valid?
-		pp product.image.content_type
-		pp product.errors.full_messages  # return full error messages in a array
+		# pp product.valid?
+		# pp product.image.content_type
+		# pp product.errors.full_messages  # return full error messages in a array
 
 		assert_not product.valid?, "image/svg+xml must be invalid"  # msg printed by Minitest when the assertion fails
-		assert_includes product.errors[:image], "must be a GIF, JPG, JPEG or PNG image"
+		assert_includes product.errors[:image], "must be a GIF, JPG or PNG image"
+	end
+
+	test "product is not valid without a unique title" do
+		product = Product.new(title: products(:pragprog).title, description: "Amazing!", price: 3)
+		product.image.attach(io: File.open("test/fixtures/files/lorem-ipsum.jpg"), filename: "lorem-ipsum.jpg", content_type: "image/jpeg")
+
+		assert product.invalid?
+		# Extract built-in error message table to avoid having to hardcoding it
+		assert_equal [ I18n.translate("errors.messages.taken") ], product.errors[:title]
 	end
 end
