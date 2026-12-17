@@ -31,9 +31,9 @@ class ProductTest < ActiveSupport::TestCase
 		assert product.valid?
 	end
 
-	def new_product(filename, content_type)
+	def new_product(filename, content_type, title: "My book title")  # optional named parameters after mandatory ones
 		Product.new(
-			title: "My book title",
+			title:,  # abridged form
 			description: "My book is super!",
 			price: 1
 		).tap do |product|  # tap into a chain method to perform operations on intermediate results within the chain
@@ -41,8 +41,8 @@ class ProductTest < ActiveSupport::TestCase
 	  end
 	end
 
-	test "image url" do
-		product = new_product("lorem-ipsum.jpg", "image/jpg")
+	test "product's image must have an acceptable content type" do
+		product = new_product("lorem-ipsum.jpg", "image/jpeg")
 		assert product.valid?
 
 		product = new_product("Anatolia_ancient_regions.svg", "image/svg+xml")
@@ -51,7 +51,7 @@ class ProductTest < ActiveSupport::TestCase
 		# pp product.errors.full_messages  # return full error messages in a array
 
 		assert_not product.valid?, "image/svg+xml must be invalid"  # msg printed by Minitest when the assertion fails
-		assert_includes product.errors[:image], "must be a GIF, JPG or PNG image"
+		assert_includes product.errors[:image], "must be a GIF, JPG, PNG or AVIF image"
 	end
 
 	test "product is not valid without a unique title" do
@@ -61,5 +61,16 @@ class ProductTest < ActiveSupport::TestCase
 		assert product.invalid?
 		# Extract built-in error message table to avoid having to hardcoding it
 		assert_equal [ I18n.translate("errors.messages.taken") ], product.errors[:title]
+	end
+
+	test "product's title must be at least 10 characters long" do
+		product = new_product("rails.png", "image/png", title: "Too short")
+
+		assert_not product.valid?
+		assert_equal [ "is too short (minimum is 10 characters)" ], product.errors[:title]
+
+	 # exact limit must be valid
+		product.title = 1234567890
+		assert product.valid?
 	end
 end
