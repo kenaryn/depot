@@ -6,4 +6,12 @@ class ApplicationController < ActionController::Base
 	stale_when_importmap_changes
 
 	include ActiveStorage::SetCurrent
+
+	before_action :set_time
+
+	private
+
+	def set_time
+		@time = Time.current
+	end
 end

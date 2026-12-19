@@ -27,7 +27,7 @@
 	</head>
 
 	<body>
-		<header class="bg-green-800">
+		<header class="bg-green-800 pl-9">
 			<%= image_tag 'logo.svg', alt: 'The Pragmatic Bookshelf', width: 150 %>
 			<h1><%= @page_title %></h1>
 		</header>
@@ -40,6 +40,8 @@
 					<li><a href="/news">News</a></li>
 					<li><a href="/contact">Contact</a></li>
 				</ul>
+				<!--<p><%= @time.strftime("%d/%m/%Y at %H:%M") %></p>-->
+				<p><%= localize Time.current, format: :long %></p>
 			</nav>
 
 			<main class="container mx-auto mt-4 px-5 flex">
