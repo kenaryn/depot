@@ -70,4 +70,12 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 		assert_dom "main ul > li div.mt-3", text: "€9.99", count: 2
 		assert_dom "main ul > li div.mt-3", text: "€39.99", count: 1
 	end
+
+	test "should destroy a product" do
+		assert_raises ActiveRecord::RecordNotDestroyed do
+			delete product_url(products(:two))
+		end
+
+		assert Product.exists?(products(:two).id)
+	end
 end
