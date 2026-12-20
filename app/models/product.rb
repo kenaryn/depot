@@ -1,5 +1,7 @@
 class Product < ApplicationRecord
 	has_one_attached :image
+	has_many :line_items
+	before_destroy :ensure_not_referenced_by_any_line_item
 	after_commit -> { broadcast_refresh_later_to "products" }  # Active Job
 
 	# MINIMUM_TITLE_LENGTH = 10
@@ -18,6 +20,16 @@ class Product < ApplicationRecord
 		acceptable_types = [ "image/gif", "image/jpeg", "image/png", "image/AVIF" ]
 		unless acceptable_types.include?(image.content_type)
 			errors.add(:image, "must be a GIF, JPG, PNG or AVIF image")
+		end
+	end
+
+	private
+
+	def ensure_not_referenced_by_any_line_item
+		# hook method called before Rails attempst to destroy a row in the DB
+		unless line_items.empty?
+			errors.add(:base, "Line Items present")
+			throw :abort
 		end
 	end
 
