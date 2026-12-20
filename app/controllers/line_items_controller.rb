@@ -30,6 +30,8 @@ class LineItemsController < ApplicationController
 			if @line_item.save
 				format.html { redirect_to @line_item.cart, notice: "Line item was successfully created." }
 				format.json { render :show, status: :created, location: @line_item }
+
+				session[:counter] = 0
 			else
 				format.html { render :new, status: :unprocessable_content }
 				format.json { render json: @line_item.errors, status: :unprocessable_content }

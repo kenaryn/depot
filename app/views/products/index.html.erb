@@ -1,3 +1,4 @@
+<!--Template that belongs to the administration CRUD of products, not to the public catalog -->
 <%= turbo_stream_from "products" %>  <!-- Turbo framework-->
 <%= turbo_refreshes_with method: :morph, scroll: :preserve %>
 <% content_for :title, "Products" %>
