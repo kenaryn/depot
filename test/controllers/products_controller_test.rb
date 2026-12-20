@@ -76,6 +76,6 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 			delete product_url(products(:two))
 		end
 
-		assert Product.exists?(product(:two).id)
+		assert Product.exists?(products(:two).id)
 	end
 end

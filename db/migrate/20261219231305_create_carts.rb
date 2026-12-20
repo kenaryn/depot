@@ -1,7 +1,7 @@
 class CreateCarts < ActiveRecord::Migration[8.1]
-  def change
-    create_table :carts do |t|
-      t.timestamps
-    end
-  end
+	def change
+		create_table :carts do |t|
+			t.timestamps
+		end
+	end
 end
