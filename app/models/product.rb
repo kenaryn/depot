@@ -29,7 +29,7 @@ class Product < ApplicationRecord
 		# hook method called before Rails attempst to destroy a row in the DB
 		unless line_items.empty?
 			errors.add(:base, "Line Items present")
-			throw :abort
+			throw :abort  # row will not be destroyed
 		end
 	end
 

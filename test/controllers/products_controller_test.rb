@@ -67,8 +67,8 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 		assert_dom "main ul > li p", text: "MyText", count: 2
 		assert_dom "main ul > li p", text: "Your journey to mastery, 20th anniversary edition (2nd edition)", count: 1
 
-		assert_dom "main ul > li div.mt-3", text: "€9.99", count: 2
-		assert_dom "main ul > li div.mt-3", text: "€39.99", count: 1
+		assert_dom "main ul > li div.mt-3 span.price", text: "€9.99", count: 2
+		assert_dom "main ul > li div.mt-3 span.price", text: "€39.99", count: 1
 	end
 
 	test "should destroy a product" do
