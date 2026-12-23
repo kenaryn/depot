@@ -24,7 +24,7 @@ class LineItemsController < ApplicationController
 	# POST /line_items or /line_items.json
 	def create
 		product = Product.find(params[:product_id])  # use 'params' object to get :product_id parameter from the request
-		@line_item = @cart.line_items.build(product: product)  # causes new relation to be built between @cart and 'product'
+		@line_item = @cart.add_product(product)  # causes new relation to be built between @cart and 'product'
 
 		respond_to do |format|
 			if @line_item.save

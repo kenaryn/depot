@@ -17,7 +17,6 @@ class LineItemsControllerTest < ActionDispatch::IntegrationTest
 
 	test "should create line_item" do
 		assert_difference("LineItem.count") do
-			# post line_items_url, params: { line_item: { cart_id: @line_item.cart_id, product_id: @line_item.product_id } }
 			post line_items_url, params: { product_id: products(:pragprog).id }
 		end
 
@@ -26,7 +25,7 @@ class LineItemsControllerTest < ActionDispatch::IntegrationTest
 		follow_redirect!
 
 		assert_dom "h2", "Your Pragmatic Cart"
-		assert_dom "li", "The Pragmatic Programmer"
+		assert_dom "li", "1 \u00D7 The Pragmatic Programmer"
 	end
 
 	test "should show line_item" do
