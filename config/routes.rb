@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
 	resources :line_items
 	resources :carts
-	root "store#index", as: "store_index"  # create 'store_index_path' and 'store_index_url' accessor methods
+	# create 'store_index_path' and 'store_index_url' accessor methods
+	# '_path' stands for the relative URL while '_url' is the absolute one
+	root "store#index", as: "store_index"
 	resources :products
 	# Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

@@ -24,8 +24,8 @@ class LineItemsControllerTest < ActionDispatch::IntegrationTest
 
 		follow_redirect!
 
-		assert_dom "h2", "Your Pragmatic Cart"
-		assert_dom "li", "1 \u00D7 The Pragmatic Programmer"
+		assert_dom "h2", "Your Cart"
+		assert_dom "td", "The Pragmatic Programmer"
 	end
 
 	test "should show line_item" do
