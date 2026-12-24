@@ -2,7 +2,7 @@ require "test_helper"
 
 class ProductsControllerTest < ActionDispatch::IntegrationTest
 	setup do
-		@product = products(:one)
+		@product = products(:ruby)
 		@image = fixture_file_upload("lorem-ipsum.jpg", "image/jpeg")
 		@title = "My book title #{SecureRandom.uuid}"
 	end
@@ -40,9 +40,9 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 		assert_redirected_to product_url(@product)
 	end
 
-	test "should destroy product" do
+	test "should destroy a product without line_items" do
 		assert_difference("Product.count", -1) do
-			delete product_url(@product)
+			delete product_url(products(:pragprog))
 		end
 
 		assert_redirected_to products_url
@@ -61,21 +61,31 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 		assert_dom "main ul > li", count: 3  # rendered HTML page actually displays 3 products
 		assert_dom "main ul > li img", count: 3   # ... and 3 images
 
-		assert_dom "main ul > li h2", text: "MyString", count: 2
+		assert_dom "main ul > li h2", text: "Programming Ruby", count: 1
+		assert_dom "main ul > li h2", text: "Agile Web Development with Rails", count: 1
 		assert_dom "main ul > li h2", text: "The Pragmatic Programmer", count: 1
 
 		assert_dom "main ul > li p", text: "MyText", count: 2
 		assert_dom "main ul > li p", text: "Your journey to mastery, 20th anniversary edition (2nd edition)", count: 1
 
-		assert_dom "main ul > li div.mt-3 span.price", text: "€9.99", count: 2
+		assert_dom "main ul > li div.mt-3 span.price", text: "€43.95", count: 1
+		assert_dom "main ul > li div.mt-3 span.price", text: "€39.95", count: 1
 		assert_dom "main ul > li div.mt-3 span.price", text: "€39.99", count: 1
 	end
 
-	test "should destroy a product" do
+	test "should not destroy a product with line_items" do
+		# test pass if a 'RecordNotDestroyed' exception is raised
+		# 0. assert_raises() starts to listen
 		assert_raises ActiveRecord::RecordNotDestroyed do
-			delete product_url(products(:two))
+			# The HTTP request is executed as follows:
+			# 1. fetch 'rails' product in fixture
+			# 2. generate URL /products/:id
+			# 3. send a HTTP DELETE request to this URL
+			# 4. this request triggers destroy() action from 'products_controller'
+			delete product_url(products(:rails))
+		  # 5. assert_raises capture the exception and validates the test
 		end
 
-		assert Product.exists?(products(:two).id)
+		assert Product.exists?(products(:rails).id)
 	end
 end
