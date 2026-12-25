@@ -75,7 +75,7 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 
 	test "should not destroy a product with line_items" do
 		# test pass if a 'RecordNotDestroyed' exception is raised
-		# 0. assert_raises() starts to listen
+		# 0. assert_raises() starts to listen the expression within its block
 		assert_raises ActiveRecord::RecordNotDestroyed do
 			# The HTTP request is executed as follows:
 			# 1. fetch 'rails' product in fixture
