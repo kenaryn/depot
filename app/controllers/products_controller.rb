@@ -56,8 +56,8 @@ class ProductsController < ApplicationController
 				format.html { redirect_to products_path, notice: "Product was successfully destroyed.", status: :see_other }
 				format.json { head :no_content }
 			else
-				format.html { redirect_to products_path, alert: "Cannot delete because that product is currently present in a customer's cart." }
-				format.json { render json: @product.errors, status: :unprocessable_content}
+				format.html { redirect_to products_path, alert: "Cannot delete because that product is currently present in a customer's cart.", status: :see_other }
+				format.json { render json: @product.errors, status: :unprocessable_content }
 			end
 		end
 	end

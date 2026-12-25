@@ -73,19 +73,12 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 		assert_dom "main ul > li div.mt-3 span.price", text: "€39.99", count: 1
 	end
 
-	test "should not destroy a product with line_items" do
-		# test pass if a 'RecordNotDestroyed' exception is raised
-		# 0. assert_raises() starts to listen the expression within its block
-		assert_raises ActiveRecord::RecordNotDestroyed do
-			# The HTTP request is executed as follows:
-			# 1. fetch 'rails' product in fixture
-			# 2. generate URL /products/:id
-			# 3. send a HTTP DELETE request to this URL
-			# 4. this request triggers destroy() action from 'products_controller'
+	test "should not destroy a product referenced by a line item" do
+		assert_no_difference("Product.count") do
 			delete product_url(products(:rails))
-		  # 5. assert_raises capture the exception and validates the test
 		end
 
 		assert Product.exists?(products(:rails).id)
+		assert_redirected_to products_path
 	end
 end
