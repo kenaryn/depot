@@ -1,9 +1,11 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  product: two
-  cart: one
+  product: ruby
+  cart: cart_with_items
+  price: 43.95
 
 two:
-  product: two
-  cart: two
+  product: rails
+  cart: cart_with_items
+  price: 39.95

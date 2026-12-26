@@ -24,16 +24,19 @@ class LineItemsController < ApplicationController
 	# POST /line_items or /line_items.json
 	def create
 		product = Product.find(params[:product_id])  # use 'params' object to get :product_id parameter from the request
-		@line_item = @cart.line_items.build(product: product)  # causes new relation to be built between @cart and 'product'
+		@cart = set_cart
+		@line_item = @cart.add_product(product)  # causes new relation to be built between @cart and 'product'
 
 		respond_to do |format|
 			if @line_item.save
-				format.html { redirect_to @line_item.cart, notice: "Line item was successfully created." }
-				format.json { render :show, status: :created, location: @line_item }
+				# http 303, includes cart's adress in 'Location' header, then transmits a 'GET' request to display that cart
+				format.html { redirect_to @line_item.cart, notice: "Added to cart.", status: :see_other } 
+				format.json { render :show, status: :created, location: @line_item }  # http 201
 
 				session[:counter] = 0
 			else
-				format.html { render :new, status: :unprocessable_content }
+				# render straightforwardly the template app/views/line_items/new.html.erb without loading any new URL
+				format.html { render :new, status: :unprocessable_content, alert: "Could not add an non-existent product." }  # http status 422
 				format.json { render json: @line_item.errors, status: :unprocessable_content }
 			end
 		end
@@ -43,7 +46,7 @@ class LineItemsController < ApplicationController
 	def update
 		respond_to do |format|
 			if @line_item.update(line_item_params)
-				format.html { redirect_to @line_item, notice: "Line item was successfully updated.", status: :see_other }
+				format.html { redirect_to @line_item, notice: "Line item was successfully updated.", status: :see_other } #  303
 				format.json { render :show, status: :ok, location: @line_item }
 			else
 				format.html { render :edit, status: :unprocessable_content }
@@ -54,11 +57,14 @@ class LineItemsController < ApplicationController
 
 	# DELETE /line_items/1 or /line_items/1.json
 	def destroy
-		@line_item.destroy!
-
 		respond_to do |format|
-			format.html { redirect_to line_items_path, notice: "Line item was successfully destroyed.", status: :see_other }
-			format.json { head :no_content }
+			if @line_item.destroy
+				format.html { redirect_to line_items_path, notice: "Line item was successfully destroyed.", status: :see_other }
+				format.json { head :no_content }  # http 204 without any response's body (thanks to head() method)
+			else
+				format.html { redirect_to line_items_path, alert: "Could not found that line item.", status: :not_found }
+				format.json { render json: @line_item.errors, status: :unprocessable_content }
+			end
 		end
 	end
 
@@ -70,6 +76,6 @@ class LineItemsController < ApplicationController
 
 		# Only allow a list of trusted parameters through.
 		def line_item_params
-			params.expect(line_item: [ :product_id, :cart_id ])
+			params.expect(line_item: [ :product_id ])
 		end
 end
