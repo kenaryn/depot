@@ -8,6 +8,7 @@
 				<td>&times;</td>
 				<td class="pr-2"><%= line_item.product.title %></td>
 				<td class="text-right font-bold"><%= number_to_currency(line_item.total_price) %></td>
+				<td><%= button_to 'Remove line item', line_item, method: :delete, class: 'ml-4 mb-2 rounded-lg py-1 px-2 mx-2 border border-pink-400 text-pink-500 bg-pink-50' %></td>
 			</tr>
 		<% end %>
 

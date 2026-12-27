@@ -46,7 +46,7 @@ class LineItemsController < ApplicationController
 	def update
 		respond_to do |format|
 			if @line_item.update(line_item_params)
-				format.html { redirect_to @line_item, notice: "Line item was successfully updated.", status: :see_other } #  303
+				format.html { redirect_to @line_item.cart, notice: "Line item successfully updated.", status: :see_other } #  303
 				format.json { render :show, status: :ok, location: @line_item }
 			else
 				format.html { render :edit, status: :unprocessable_content }
@@ -59,10 +59,10 @@ class LineItemsController < ApplicationController
 	def destroy
 		respond_to do |format|
 			if @line_item.destroy
-				format.html { redirect_to line_items_path, notice: "Line item was successfully destroyed.", status: :see_other }
+				format.html { redirect_to @line_item.cart, notice: "Line item removed from the cart.", status: :see_other }
 				format.json { head :no_content }  # http 204 without any response's body (thanks to head() method)
 			else
-				format.html { redirect_to line_items_path, alert: "Could not found that line item.", status: :not_found }
+				format.html { redirect_to @line_item.cart, alert: "Could not found that line item.", status: :see_other }  # :not_found will prevent URL redirection as it is not a redirection-based status (i.e. status 3XX)
 				format.json { render json: @line_item.errors, status: :unprocessable_content }
 			end
 		end
