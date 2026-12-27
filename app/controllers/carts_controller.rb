@@ -69,7 +69,7 @@ class CartsController < ApplicationController
 	private
 		# Use callbacks to share common setup or constraints between actions.
 		def set_cart
-			@cart = Cart.find(params.expect(:id))
+			@cart = Cart.find(params.expect(:id))  # raises ActionController::ParameterMissing if parameter absent
 		end
 
 		# Only allow a list of trusted parameters through.
@@ -80,11 +80,5 @@ class CartsController < ApplicationController
 		def invalid_cart
 			logger.error "Attempt to access invalid cart #{params[:id]}"
 			redirect_to store_index_url, alert: "Invalid cart"
-		end
-
-		private
-
-		def set_cart
-			@cart = Cart.find(params[:id])
 		end
 end
