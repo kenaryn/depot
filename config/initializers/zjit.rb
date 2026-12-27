@@ -1,0 +1,1 @@
+RubyVM::ZJIT.enable
