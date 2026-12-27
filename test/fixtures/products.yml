@@ -1,14 +1,14 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  title: MyString
+ruby:
+  title: Programming Ruby
   description: MyText
-  price: 9.99
+  price: 43.95
 
-two:
-  title: MyString
+rails:
+  title: Agile Web Development with Rails
   description: MyText
-  price: 9.99
+  price: 39.95
 
 pragprog:
   title: The Pragmatic Programmer

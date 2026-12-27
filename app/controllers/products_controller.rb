@@ -49,11 +49,16 @@ class ProductsController < ApplicationController
 
 	# DELETE /products/1 or /products/1.json
 	def destroy
-		@product.destroy!
-
 		respond_to do |format|
-			format.html { redirect_to products_path, notice: "Product was successfully destroyed.", status: :see_other }
-			format.json { head :no_content }
+			# destroy() without a bang to return either true or false
+			# destroy!() would raise an exception if destruction fails in stead of returning false, therefore the else clause would never be evaluated
+			if @product.destroy
+				format.html { redirect_to products_path, notice: "Product was successfully destroyed.", status: :see_other }
+				format.json { head :no_content }
+			else
+				format.html { redirect_to products_path, alert: "Cannot delete because that product is currently present in a customer's cart.", status: :see_other }
+				format.json { render json: @product.errors, status: :unprocessable_content }
+			end
 		end
 	end
 

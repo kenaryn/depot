@@ -73,4 +73,10 @@ class ProductTest < ActiveSupport::TestCase
 		product.title = 1234567890
 		assert product.valid?
 	end
+
+	test "raises an exception while referenced by a line item" do
+		assert_raises ActiveRecord::RecordNotDestroyed do
+			products(:rails).destroy!
+		end
+	end
 end

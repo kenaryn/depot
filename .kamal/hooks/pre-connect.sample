@@ -18,27 +18,27 @@ results = nil
 max = 3
 
 elapsed = Benchmark.realtime do
-  results = hosts.map do |host|
-    Thread.new do
-      tries = 1
+	results = hosts.map do |host|
+		Thread.new do
+			tries = 1
 
-      begin
-        Socket.getaddrinfo(host, 0, Socket::AF_UNSPEC, Socket::SOCK_STREAM, nil, Socket::AI_CANONNAME)
-      rescue SocketError
-        if tries < max
-          puts "Retrying DNS warmup: #{host}"
-          tries += 1
-          sleep rand
-          retry
-        else
-          puts "DNS warmup failed: #{host}"
-          host
-        end
-      end
+			begin
+				Socket.getaddrinfo(host, 0, Socket::AF_UNSPEC, Socket::SOCK_STREAM, nil, Socket::AI_CANONNAME)
+			rescue SocketError
+				if tries < max
+					puts "Retrying DNS warmup: #{host}"
+					tries += 1
+					sleep rand
+					retry
+				else
+					puts "DNS warmup failed: #{host}"
+					host
+				end
+			end
 
-      tries
-    end
-  end.map(&:value)
+			tries
+		end
+	end.map(&:value)
 end
 
 retries = results.sum - hosts.size

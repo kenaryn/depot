@@ -26,9 +26,9 @@ class Product < ApplicationRecord
 	private
 
 	def ensure_not_referenced_by_any_line_item
-		# hook method called before Rails attempst to destroy a row in the DB
+		# hook method called before Rails attempts to destroy a row in the DB
 		unless line_items.empty?
-			errors.add(:base, "Line Items present")
+			errors.add(:base, "Product still referenced in a line item")
 			throw :abort  # row will not be destroyed
 		end
 	end

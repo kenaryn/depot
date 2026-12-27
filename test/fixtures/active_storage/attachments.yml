@@ -1,11 +1,11 @@
-one:
+ruby:  # attachment's name
   name: image
-  record: one (Product)
+  record: ruby (Product)  # this image is attached to ruby's product
   blob: blob_one
 
-two:
+rails:
   name: image
-  record: two (Product)
+  record: rails (Product)
   blob: blob_two
 
 pragprog:

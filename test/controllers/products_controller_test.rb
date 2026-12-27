@@ -2,7 +2,7 @@ require "test_helper"
 
 class ProductsControllerTest < ActionDispatch::IntegrationTest
 	setup do
-		@product = products(:one)
+		@product = products(:ruby)
 		@image = fixture_file_upload("lorem-ipsum.jpg", "image/jpeg")
 		@title = "My book title #{SecureRandom.uuid}"
 	end
@@ -40,9 +40,9 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 		assert_redirected_to product_url(@product)
 	end
 
-	test "should destroy product" do
+	test "should destroy a product without line_items" do
 		assert_difference("Product.count", -1) do
-			delete product_url(@product)
+			delete product_url(products(:pragprog))
 		end
 
 		assert_redirected_to products_url
@@ -61,21 +61,24 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 		assert_dom "main ul > li", count: 3  # rendered HTML page actually displays 3 products
 		assert_dom "main ul > li img", count: 3   # ... and 3 images
 
-		assert_dom "main ul > li h2", text: "MyString", count: 2
+		assert_dom "main ul > li h2", text: "Programming Ruby", count: 1
+		assert_dom "main ul > li h2", text: "Agile Web Development with Rails", count: 1
 		assert_dom "main ul > li h2", text: "The Pragmatic Programmer", count: 1
 
 		assert_dom "main ul > li p", text: "MyText", count: 2
 		assert_dom "main ul > li p", text: "Your journey to mastery, 20th anniversary edition (2nd edition)", count: 1
 
-		assert_dom "main ul > li div.mt-3 span.price", text: "€9.99", count: 2
+		assert_dom "main ul > li div.mt-3 span.price", text: "€43.95", count: 1
+		assert_dom "main ul > li div.mt-3 span.price", text: "€39.95", count: 1
 		assert_dom "main ul > li div.mt-3 span.price", text: "€39.99", count: 1
 	end
 
-	test "should destroy a product" do
-		assert_raises ActiveRecord::RecordNotDestroyed do
-			delete product_url(products(:two))
+	test "should not destroy a product referenced by a line item" do
+		assert_no_difference("Product.count") do
+			delete product_url(products(:rails))
 		end
 
-		assert Product.exists?(products(:two).id)
+		assert Product.exists?(products(:rails).id)
+		assert_redirected_to products_path
 	end
 end
