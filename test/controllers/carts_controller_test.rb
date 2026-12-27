@@ -24,7 +24,11 @@ class CartsControllerTest < ActionDispatch::IntegrationTest
 	end
 
 	test "should show cart" do
-		get cart_url(@cart)
+		# Now that we have a protected access, we first need to add a product, whatever that is, in order to create or find the cart and populate 'session[:cart_id]'
+		post line_items_url, params: { product_id: Product.first.id }
+
+		assert_response :redirect
+		follow_redirect!
 		assert_response :success
 	end
 

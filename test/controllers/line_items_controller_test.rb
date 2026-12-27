@@ -40,7 +40,7 @@ class LineItemsControllerTest < ActionDispatch::IntegrationTest
 
 	test "should update line_item" do
 		patch line_item_url(@line_item), params: { line_item: { product_id: @line_item.product_id } }
-		assert_redirected_to line_item_url(@line_item)
+		assert_redirected_to cart_url(@line_item.cart)
 	end
 
 	test "should destroy line_item" do
@@ -48,6 +48,6 @@ class LineItemsControllerTest < ActionDispatch::IntegrationTest
 			delete line_item_url(@line_item)
 		end
 
-		assert_redirected_to line_items_url
+		assert_redirected_to cart_url(@line_item.cart)
 	end
 end

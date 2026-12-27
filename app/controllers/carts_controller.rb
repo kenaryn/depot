@@ -9,6 +9,13 @@ class CartsController < ApplicationController
 
 	# GET /carts/1 or /carts/1.json
 	def show
+		own_cart = Cart.find(session[:cart_id])
+
+		if params[:id].to_i == own_cart.id.to_i
+			render :show
+		else
+			redirect_to cart_url(own_cart), alert: "You can only view your own cart", status: :see_other
+		end
 	end
 
 	# GET /carts/new
@@ -72,6 +79,12 @@ class CartsController < ApplicationController
 
 		def invalid_cart
 			logger.error "Attempt to access invalid cart #{params[:id]}"
-			redirect_to store_index_url, notice: "Invalid cart"
+			redirect_to store_index_url, alert: "Invalid cart"
+		end
+
+		private
+
+		def set_cart
+			@cart = Cart.find(params[:id])
 		end
 end
