@@ -26,7 +26,7 @@
 									<%= number_to_currency(product.price, raise: true, unit: "€", locale: :fr) %>
 								</span>
 
-								<%= button_to "Add to cart", line_items_path(product_id: product), form_class: "inline", class: 'ml-4 rounded-lg py-1 px-2 text-white bg-green-600' %>
+								<%= button_to "Add to cart", line_items_path(product_id: product), form_class: "inline", class: 'ml-4 rounded-lg py-1 px-2 text-white bg-green-600 hover:cursor-pointer hover:bg-green-800 hover:shadow-lg' %>
 							</div>
 						</div>
 					</li>

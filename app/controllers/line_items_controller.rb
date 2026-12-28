@@ -30,7 +30,7 @@ class LineItemsController < ApplicationController
 		respond_to do |format|
 			if @line_item.save
 				# http 303, includes cart's adress in 'Location' header, then transmits a 'GET' request to display that cart
-				format.html { redirect_to @line_item.cart, notice: "Added to cart.", status: :see_other } 
+				format.html { redirect_to store_index_url, notice: "Added to cart.", status: :see_other } 
 				format.json { render :show, status: :created, location: @line_item }  # http 201
 
 				session[:counter] = 0
@@ -59,10 +59,10 @@ class LineItemsController < ApplicationController
 	def destroy
 		respond_to do |format|
 			if @line_item.destroy
-				format.html { redirect_to @line_item.cart, notice: "Line item removed from the cart.", status: :see_other }
+				format.html { redirect_to store_index_url, notice: "Line item removed from the cart.", status: :see_other }
 				format.json { head :no_content }  # http 204 without any response's body (thanks to head() method)
 			else
-				format.html { redirect_to @line_item.cart, alert: "Could not found that line item.", status: :see_other }  # :not_found will prevent URL redirection as it is not a redirection-based status (i.e. status 3XX)
+				format.html { redirect_to store_index_url, alert: "Could not found that line item.", status: :see_other }  # :not_found will prevent URL redirection as it is not a redirection-based status (i.e. status 3XX)
 				format.json { render json: @line_item.errors, status: :unprocessable_content }
 			end
 		end

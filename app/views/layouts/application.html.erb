@@ -34,13 +34,19 @@
 
 		<section class="flex">
 			<nav class="bg-green-900 p-6">
+				<% if @cart and not @cart.line_items.empty? %>  <!-- protect rendering while there is no cart -->
+					<div id="cart" class="bg-white rounded p-2">
+						<%= render partial: "carts/cart", object: @cart %>
+					</div>
+				<% end %>
+
 				<ul class="text-gray-300 leading-8">
 					<li><a href="/">Home</a></li>
 					<li><a href="/questions">Questions</a></li>
 					<li><a href="/news">News</a></li>
 					<li><a href="/contact">Contact</a></li>
 				</ul>
-				<!--<p><%= @time.strftime("%d/%m/%Y at %H:%M") %></p>-->
+				<!--<p><%#= @time.strftime("%d/%m/%Y at %H:%M") %></p>-->
 				<p><%= localize Time.current, format: :long %></p>
 			</nav>
 
