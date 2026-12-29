@@ -7,7 +7,7 @@ class Cart < ApplicationRecord
 		if current_item
 			current_item.quantity += 1
 		else
-			# LineIne captures product's price when a product is added to cart
+			# LineItem captures product's price when a product is added to cart
 			current_item = line_items.build(product_id: product.id, price: product.price)
 		end
 

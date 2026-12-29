@@ -29,8 +29,10 @@ class LineItemsController < ApplicationController
 
 		respond_to do |format|
 			if @line_item.save
-				# http 303, includes cart's adress in 'Location' header, then transmits a 'GET' request to display that cart
-				format.html { redirect_to store_index_url, notice: "Added to cart.", status: :see_other } 
+				format.turbo_stream { @current_item = @line_item }
+				# http 303: includes cart's adress in 'Location' header, then transmits a 'GET' request to display the store
+				# The HTML response acts as a fallback solution in case JavaScript is disabled
+				format.html { redirect_to store_index_url, notice: "Added to cart.", status: :see_other }
 				format.json { render :show, status: :created, location: @line_item }  # http 201
 
 				session[:counter] = 0

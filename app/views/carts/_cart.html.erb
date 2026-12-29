@@ -2,7 +2,7 @@
 	<h2 class="font-bold text-lg mb-3">Your Cart</h2>
 
 	<table class="table-auto">
-		<%= render partial: "line_items/line_item", collection: cart.line_items %>
+		<%= render partial: "line_items/line_item", collection: cart.line_items, locals: { current_item: local_assigns[:current_item] } %>
 
 		<tfoot>
 			<tr>
@@ -11,8 +11,6 @@
 				<td><%= button_to 'Empty Cart', cart, method: :delete, class: 'ml-4 rounded-lg py-1 px-2 mx-2 text-white bg-green-600 hover:cursor-pointer hover:bg-green-800 hover:shadow-lg' %></td>
 			</tr>
 		</tfoot>
-
 	</table>
-
 </div>
 

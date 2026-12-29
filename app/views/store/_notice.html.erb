@@ -1,0 +1,17 @@
+<% if notice.present? %>
+	<div class="fixed top-4 right-4 bg-green-50 border-l-4 border-green-400 text-green-500 p-4 m-4 shadow-lg rounded-lg z-50 font-medium" role="alert">
+		<p class="font-bold">Success</p>
+		<p id="notice"><%= notice %></p>
+	</div>
+<% else %>
+	<p id="notice"></p>
+<% end %>
+
+<% if alert.present? %>
+	<div class="fixed top-4 right-4 bg-red-50 border-l-4 border-red-400 text-red-500 p-4 m-4 shadow-lg rounded-lg z-50 font-medium" role="alert">
+		<p class="font-bold">Caution</p>
+		<p id="alert"><%= alert %></p>
+	</div>
+<% else %>
+	<p id="alert"></p>
+<% end %>
