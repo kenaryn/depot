@@ -9,13 +9,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "^11.8.0",
-      "onFail": "download"
-    }
-  },
+  "packageManager": "pnpm@11.29.2",
   "type": "module",
   "devDependencies": {
     "@herb-tools/linter": "0.12.0"
