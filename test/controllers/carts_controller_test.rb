@@ -52,4 +52,16 @@ class CartsControllerTest < ActionDispatch::IntegrationTest
 
 		assert_redirected_to store_index_url
 	end
+
+	test "should destroy cart via turbo_stream" do
+		post line line_items_url, params: { product_id: products(:pragprog).id }
+		@cart = Cart.find(session[:cart_id])
+
+		assert_difference("Cart.count") do
+			delete cart_url(@cart)
+		end
+
+		assert_response :success
+		assert_match %r{<div id="cart_\d+{1,}"}, @response.body
+	end
 end

@@ -10,6 +10,7 @@
 			<tr>
 				<th class="text-right pr-2 pt-2" colspan="3">Total:</th>
 				<td class="text-right pt-2 font-bold border-t-2 border-black"><%= number_to_currency(cart.total_price) %></td>
+
 				<td><%= button_to 'Empty Cart', cart, method: :delete, class: 'ml-4 rounded-lg py-1 px-2 mx-2 text-white bg-green-600 hover:cursor-pointer hover:bg-green-800 hover:shadow-lg' %></td>
 			</tr>
 		</tfoot>

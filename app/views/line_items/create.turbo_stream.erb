@@ -1,5 +1,5 @@
 <%= turbo_stream.update 'notice-box' do %>
-	<%= render partial: 'store/notice', locals: { notice: 'Book added to cart', alert: nil } %>
+	<%= render partial: 'store/notice', locals: { notice: 'Book added to cart.', alert: nil } %>
 <% end %>
 
 <%= turbo_stream.replace :cart do %>
