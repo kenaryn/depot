@@ -1,4 +1,4 @@
-<%= turbo_frame_tag(dom_id(product)) do %>
+<%= turbo_frame_tag(dom_id(product)) do %>  <!-- create <turbo-frame id="product_<id_here>"> tag -->
 	<li class="flex mb-6">
 		<%= image_tag(product.image, class: 'object-contain -w40 -h48 shadow mr-6', alt: 'Book\'s cover') %>
 

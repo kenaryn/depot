@@ -1,11 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
+line_item_one:
   product: ruby
-  cart: cart_with_items
+  cart: cart_with_items  # symbolic foreign key of fixtures, automatically replaced by cart_with_item's ID
   price: 43.95
+  quantity: 1
 
-two:
+line_item_two:
   product: rails
   cart: cart_with_items
   price: 39.95
+  quantity: 2

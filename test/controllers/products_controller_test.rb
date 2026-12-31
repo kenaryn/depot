@@ -58,19 +58,19 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
 		products = Product.order(:title).to_a
 
 		assert_equal 3, products.count  # test DB actually holds 3 products
-		assert_dom "main ul > li", count: 3  # rendered HTML page actually displays 3 products
-		assert_dom "main ul > li img", count: 3   # ... and 3 images
+		assert_dom "main ul turbo-frame li", count: 3  # rendered HTML page actually displays 3 products
+		assert_dom "main ul turbo-frame li img", count: 3   # ... and 3 images
 
-		assert_dom "main ul > li h2", text: "Programming Ruby", count: 1
-		assert_dom "main ul > li h2", text: "Agile Web Development with Rails", count: 1
-		assert_dom "main ul > li h2", text: "The Pragmatic Programmer", count: 1
+		assert_dom "main ul turbo-frame li h2", text: "Programming Ruby", count: 1
+		assert_dom "main ul turbo-frame li h2", text: "Agile Web Development with Rails", count: 1
+		assert_dom "main ul turbo-frame li h2", text: "The Pragmatic Programmer", count: 1
 
-		assert_dom "main ul > li p", text: "MyText", count: 2
-		assert_dom "main ul > li p", text: "Your journey to mastery, 20th anniversary edition (2nd edition)", count: 1
+		assert_dom "main ul turbo-frame li p", text: "MyText", count: 2
+		assert_dom "main ul turbo-frame li p", text: "Your journey to mastery, 20th anniversary edition (2nd edition)", count: 1
 
-		assert_dom "main ul > li div.mt-3 span.price", text: "€43.95", count: 1
-		assert_dom "main ul > li div.mt-3 span.price", text: "€39.95", count: 1
-		assert_dom "main ul > li div.mt-3 span.price", text: "€39.99", count: 1
+		assert_dom "main ul turbo-frame li div.mt-3 span.price", text: "€43.95", count: 1
+		assert_dom "main ul turbo-frame li div.mt-3 span.price", text: "€39.95", count: 1
+		assert_dom "main ul turbo-frame li div.mt-3 span.price", text: "€39.99", count: 1
 	end
 
 	test "should not destroy a product referenced by a line item" do
