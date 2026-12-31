@@ -2,7 +2,7 @@ require "test_helper"
 
 class LineItemsControllerTest < ActionDispatch::IntegrationTest
 	setup do
-		@line_item = line_items(:one)
+		@line_item = line_items(:line_item_one)
 	end
 
 	test "should get index" do
@@ -20,12 +20,21 @@ class LineItemsControllerTest < ActionDispatch::IntegrationTest
 			post line_items_url, params: { product_id: products(:pragprog).id }
 		end
 
-		assert_redirected_to cart_url(LineItem.last.cart)
+		assert_redirected_to store_index_url
 
 		follow_redirect!
 
 		assert_dom "h2", "Your Cart"
 		assert_dom "td", "The Pragmatic Programmer"
+	end
+
+	test "should create line_item via turbo_stream" do
+		assert_difference("LineItem.count") do
+			post line_items_url, params: { product_id: products(:pragprog).id }, as: :turbo_stream
+		end
+
+		assert_response :success
+		assert_match %r{<tr class="line-item-highlight">}, @response.body
 	end
 
 	test "should show line_item" do
@@ -48,6 +57,6 @@ class LineItemsControllerTest < ActionDispatch::IntegrationTest
 			delete line_item_url(@line_item)
 		end
 
-		assert_redirected_to cart_url(@line_item.cart)
+		assert_redirected_to store_index_url
 	end
 end

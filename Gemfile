@@ -71,4 +71,4 @@ gem "hotwire-spark", ">= 0.1.13", group: :development
 
 gem "rails-i18n", ">= 8.1", group: :development
 
-gem "herb", ">= 0.11.3", groups: [:development, :test]
+gem "herb", "~> 0.12.0", groups: [ :development, :test ]

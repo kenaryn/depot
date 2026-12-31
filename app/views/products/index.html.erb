@@ -1,6 +1,6 @@
 <!--Template that belongs to the administration CRUD of products, not to the public catalog -->
-<%= turbo_stream_from "products" %>  <!-- Turbo framework-->
-<%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+<%= turbo_stream_from "products" %>  <!-- Listen for changes to the product model and consequently update page (Turbo framework)-->
+<%= turbo_refreshes_with method: :morph, scroll: :preserve %>  <!-- Apply changes directly without any refresh and preserve scroll position -->
 <% content_for :title, "Products" %>
 
 <div class="w-full">

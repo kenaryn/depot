@@ -1,0 +1,5 @@
+<%= turbo_stream.replace :cart do %>
+	<%= render partial: "layouts/cart", locals: { cart: nil, current_item: nil } %>
+<% end %>
+
+<%= turbo_stream.update :notice, partial: 'store/notice', locals: { notice: 'Your cart is now empty.' } %>

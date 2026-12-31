@@ -33,7 +33,7 @@ class CartsController < ApplicationController
 
 		respond_to do |format|
 			if @cart.save
-				format.html { redirect_to @cart, notice: "Cart was successfully created." }
+				format.html { redirect_to @cart, notice: "Cart successfully created." }
 				format.json { render :show, status: :created, location: @cart }
 			else
 				format.html { render :new, status: :unprocessable_content }
@@ -46,7 +46,7 @@ class CartsController < ApplicationController
 	def update
 		respond_to do |format|
 			if @cart.update(cart_params)
-				format.html { redirect_to @cart, notice: "Cart was successfully updated.", status: :see_other }
+				format.html { redirect_to @cart, notice: "Cart successfully updated.", status: :see_other }
 				format.json { render :show, status: :ok, location: @cart }
 			else
 				format.html { render :edit, status: :unprocessable_content }
@@ -61,7 +61,8 @@ class CartsController < ApplicationController
 		session[:cart_id] = nil
 
 		respond_to do |format|
-			format.html { redirect_to store_index_path, notice: "Your cart is currently empty.", status: :see_other }
+			format.turbo_stream
+			format.html { redirect_to store_index_path, notice: "Your cart is now empty.", status: :see_other }
 			format.json { head :no_content }
 		end
 	end
