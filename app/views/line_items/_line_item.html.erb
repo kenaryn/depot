@@ -1,3 +1,6 @@
+<!--Strict declaration. 'line_item' is provided by the collection, while 'current_item' may be provided by the parent or 'nil', which makes the latter local optional -->
+<%# locals: (line_item:, current_item: nil) %>
+
 <!--Insert conditional logic onto a class -->
 <tr class="<%= 'line-item-highlight' if line_item == current_item %>">
 	<td class="text-right"><%= line_item.quantity %></td>

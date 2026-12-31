@@ -1,8 +1,10 @@
+<%# locals: (cart:, current_item: nil) %>
+
 <div id="<%= dom_id cart %>">
 	<h2 class="font-bold text-lg mb-3">Your Cart</h2>
 
 	<table class="table-auto">
-		<%= render partial: "line_items/line_item", collection: cart.line_items, locals: { current_item: local_assigns[:current_item] } %>
+		<%= render partial: "line_items/line_item", collection: cart.line_items, locals: { current_item: current_item } %>
 
 		<tfoot>
 			<tr>
@@ -13,4 +15,3 @@
 		</tfoot>
 	</table>
 </div>
-

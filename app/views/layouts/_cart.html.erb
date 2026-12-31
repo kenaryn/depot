@@ -1,6 +1,8 @@
+<%# locals: (cart:, current_item: nil) %>
+
 <% if cart and not cart.line_items.empty? %>
 	<div id="cart" class="bg-white rounded p-2">
-		<%= render partial: 'carts/cart', object: cart, locals: { current_item: local_assigns[:current_item] } %>
+		<%= render partial: 'carts/cart', object: cart, locals: { current_item: current_item } %>
 	</div>
 <% else %>
 	<div id="cart"></div>
